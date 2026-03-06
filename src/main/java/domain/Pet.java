@@ -1,53 +1,32 @@
 package domain;
 
-public class Pet {
+/*
+ * Pet: record imutável que representa um animal em um abrigo.
+ * Invariantes aplicadas no construtor compacto:
+ * - `breed` e `color` devem ser não-nulos e não-vazios.
+ * - Outros value objects (por ex. `PetName`, `AgeYears`, `WeightKg`) realizam suas próprias validações.
+ *
+ * O campo `id` pode ser nulo quando o identificador for atribuído pelo gateway
+ * (por exemplo ao registrar um novo pet na camada de persistência).
+ */
+public record Pet(
+        Long id,
+        PetType type,
+        PetName name,
+        String breed,
+        AgeYears age,
+        String color,
+        WeightKg weight
+) {
 
-    private Long id;
-    private String tipo;
-    private String nome;
-    private String raca;
-    private int idade;
-    private String cor;
-    private float peso;
+    public Pet {
+        if (breed == null || breed.isBlank()) {
+            throw new IllegalArgumentException("Raça não pode ser vazia.");
+        }
 
-    public Pet() {
-
+        if (color == null || color.isBlank()) {
+            throw new IllegalArgumentException("Cor não pode ser vazia.");
+        }
     }
 
-    public Pet(String tipo, String nome, String raca, int idade, String cor, float peso) {
-        this.tipo = tipo;
-        this.nome = nome;
-        this.raca = raca;
-        this.idade = idade;
-        this.cor = cor;
-        this.peso = peso;
-    }
-
-    public Long getId() {
-        return id;
-    }
-
-    public String getTipo() {
-        return tipo;
-    }
-
-    public String getNome() {
-        return nome;
-    }
-
-    public String getRaca() {
-        return raca;
-    }
-
-    public int getIdade() {
-        return idade;
-    }
-
-    public String getCor() {
-        return cor;
-    }
-
-    public float getPeso() {
-        return peso;
-    }
 }
